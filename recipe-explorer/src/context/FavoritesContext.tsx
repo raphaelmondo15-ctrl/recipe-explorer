@@ -12,37 +12,61 @@ const FavoritesContext = createContext<FavoritesContextValue | undefined>(undefi
 
 const STORAGE_KEY = "favorite-recipes";
 
+function loadStoredFavorites() {
+  if (typeof window === "undefined") {
+    return [];
+  }
+
+  const storedFavorites = window.localStorage.getItem(STORAGE_KEY);
+
+  if (!storedFavorites) {
+    return [];
+  }
+
+  try {
+    const parsedFavorites = JSON.parse(storedFavorites) as Recipe[];
+
+    if (!Array.isArray(parsedFavorites)) {
+      return [];
+    }
+
+    return parsedFavorites.filter(
+      (recipe): recipe is Recipe =>
+        Boolean(recipe) &&
+        typeof recipe === "object" &&
+        typeof recipe.idMeal === "string" &&
+        recipe.idMeal.length > 0,
+    );
+  } catch {
+    return [];
+  }
+}
+
 export function FavoritesProvider({ children }: { children: ReactNode }) {
-  const [favorites, setFavorites] = useState<Recipe[]>([]);
+  const [favorites, setFavorites] = useState<Recipe[]>(loadStoredFavorites);
 
   useEffect(() => {
-    const storedFavorites = localStorage.getItem(STORAGE_KEY);
-
-    if (!storedFavorites) {
-      return;
-    }
-
-    try {
-      const parsedFavorites = JSON.parse(storedFavorites) as Recipe[];
-      setFavorites(Array.isArray(parsedFavorites) ? parsedFavorites : []);
-    } catch {
-      setFavorites([]);
-    }
-  }, []);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
   }, [favorites]);
 
   const toggleFavorite = (recipe: Recipe) => {
-    setFavorites((current) => {
-      const exists = current.some((item) => item.idMeal === recipe.idMeal);
+    if (!recipe?.idMeal) {
+      return;
+    }
 
-      if (exists) {
+    setFavorites((current) => {
+      const existingIndex = current.findIndex((item) => item.idMeal === recipe.idMeal);
+
+      if (existingIndex >= 0) {
         return current.filter((item) => item.idMeal !== recipe.idMeal);
       }
 
-      return [...current, recipe];
+      const nextFavorites = [...current, recipe];
+
+      return nextFavorites.filter(
+        (item, index, array) =>
+          array.findIndex((candidate) => candidate.idMeal === item.idMeal) === index,
+      );
     });
   };
 

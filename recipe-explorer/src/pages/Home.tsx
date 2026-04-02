@@ -1,4 +1,4 @@
-import { Search, Sparkles, UtensilsCrossed, UtilityPole } from "lucide-react";
+import { UtensilsCrossed } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Loader from "../components/Loader";
