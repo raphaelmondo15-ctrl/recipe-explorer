@@ -1,4 +1,4 @@
-import { Search, Sparkles } from "lucide-react";
+import { Search, Sparkles, UtensilsCrossed, UtilityPole } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import Loader from "../components/Loader";
@@ -181,21 +181,18 @@ export default function Home() {
               </span>
               today?
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-stone-600">
-              Search TheMealDB from the navbar and this page will fetch matching meals
-              with the endpoint you sent: search by meal name.
-            </p>
+           
           </div>
 
           <div className="mt-8 flex max-w-2xl flex-col gap-3 rounded-full bg-white p-2 shadow-[0_12px_30px_rgba(0,0,0,0.08)] sm:flex-row">
             <div className="flex flex-1 items-center gap-3 rounded-full px-4 py-3 text-stone-500">
-              <Search size={18} />
+              <UtensilsCrossed size={18} />
               <span className="text-sm sm:text-base">
-                Current search: {searchTerm || "Browse all featured recipes"}
+                Find ingredients, cuisines, or chefs
               </span>
             </div>
             <div className="rounded-full bg-[#b58a2f] px-7 py-3 text-sm font-semibold text-white">
-              Live API Search
+              Explore
             </div>
           </div>
         </section>
@@ -232,14 +229,8 @@ export default function Home() {
           <div className="mb-5 flex items-center justify-between">
             <div>
               <h2 className="text-3xl font-bold tracking-[-0.04em]">Trending Recipes</h2>
-              <p className="mt-2 text-sm text-stone-500">
-                Showing results for meal name search from TheMealDB.
-              </p>
             </div>
-            <div className="hidden items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-stone-600 shadow-sm md:flex">
-              <Sparkles size={16} className="text-[#b58a2f]" />
-              API Powered Results
-            </div>
+            
           </div>
 
           {loading ? <Loader /> : null}
